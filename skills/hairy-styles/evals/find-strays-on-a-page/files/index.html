@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture</title>
+<style>
+  :root { color-scheme: dark; --bg: #0a0a0a; --ink: #f5f5f5; --mute: #a1a1a1; --card: #171717; --line: #262626 }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #ffffff; --ink: #171717; --mute: #525252; --card: #f5f5f5; --line: #e5e5e5 } }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { background: var(--bg); color: var(--ink); font: 400 14px/1.5 system-ui, sans-serif }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px }
+  h1 { font-size: 30px; font-weight: 600 }
+  p { color: var(--mute) }
+  .meta { font-size: 12px }
+  .stray-size { font-size: 15px }
+  .cards { display: grid; gap: 16px; margin-top: 32px }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px }
+  .card h2 { font-size: 16px; font-weight: 600; color: var(--ink) }
+  .card.odd { border-radius: 10px; padding: 15px }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 16px }
+  .row .push { margin-left: auto }
+  button { height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: var(--ink); color: var(--bg); font: 600 14px system-ui }
+  button.short { height: 38px }
+  .ico { width: 16px; height: 16px }
+  .ico.big { width: 18px; height: 18px }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: oklch(0.7 0.15 250) }
+  .near-grey { color: #a3a3a3 }
+  .bold { font-weight: 700 }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px }
+  .shadow { box-shadow: 0 1px 3px rgba(0,0,0,.4) }
+  .tw-ring { box-shadow: 0 0 #0000, 0 0 #0000 }
+  .hidden { display: none; font-size: 22px }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); font-size: 9px }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s }
+  .reveal.in { opacity: 1; transform: none }
+  .spacer { height: 1600px }
+  .faded { opacity: .6 }
+  .tints i { display: inline-block; width: 20px; height: 20px }
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Fixture</h1>
+  <p class="meta">12px meta line</p>
+  <p>Body line one at 14.</p>
+  <p>Body line two at 14.</p>
+  <p class="stray-size">A 15px line</p>
+  <p class="near-grey">Near grey text one</p>
+  <p class="faded">Faded line</p>
+  <span class="bold">Bold</span>
+  <span class="mono">0xabc</span>
+  <div class="cards">
+    <div class="card"><h2>Card one</h2><p>Text</p></div>
+    <div class="card"><h2>Card two</h2><p>Text</p></div>
+    <div class="card odd shadow"><h2>Card three</h2><p>Text</p></div>
+    <div class="card tw-ring"><h2>Card four</h2><p>Text</p></div>
+  </div>
+  <div class="row">
+    <svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>
+    <svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>
+    <svg class="ico" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>
+    <svg class="ico big" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg>
+    <div class="avatar"></div>
+    <button>One</button><button>Two</button><button>Three</button>
+    <button class="short push">Short</button>
+  </div>
+  <div class="tints"><i style="background: hsl(10 60% 50%)"></i><i style="background-color: color-mix(in oklab, red 10%, var(--card))"></i></div>
+  <p class="hidden">Hidden</p>
+  <span class="sr">screen reader only</span>
+  <div class="spacer"></div>
+  <p class="reveal">Revealed on scroll</p>
+</div>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')))
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+</script>
+</body></html>

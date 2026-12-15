@@ -1,0 +1,16 @@
+{
+  "name": "band-of-skills",
+  "private": true,
+  "description": "Four free skills for Claude Code or Codex, each with script tests and model evals.",
+  "homepage": "https://taylor.fyi/skills/",
+  "repository": "github:gtmcknight/skills",
+  "type": "module",
+  "scripts": {
+    "test": "node skills/ariana-grammar/test/check.mjs && node skills/thread-sheeran/test/check.mjs && node skills/thread-sheeran/test/frame.mjs && node skills/hairy-styles/test/check.mjs && node skills/tailor-swift/test/check.mjs",
+    "test:quick": "node skills/ariana-grammar/test/check.mjs && node skills/thread-sheeran/test/check.mjs",
+    "eval": "bash tools/eval.sh",
+    "build": "bash tools/build.sh",
+    "eval:local": "bash tools/eval-local-all.sh",
+    "deploy": "bash tools/build.sh && npx wrangler deploy"
+  }
+}

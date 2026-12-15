@@ -1,0 +1,10 @@
+{
+  // taylor.fyi/skills: the page in public/. It is served under /skills by another Worker that strips the prefix,
+  // so every URL in the page is relative.
+  "name": "skills",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS" }
+}

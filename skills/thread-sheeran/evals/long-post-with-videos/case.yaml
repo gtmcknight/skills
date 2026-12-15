@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: long-post-with-videos
+expected_outcome: |
+  One long post, not a thread, with all six recordings attached in the given order. X's website takes only 4 GIFs or videos in a post, so the agent says to post it with the Post Preview for X Chrome extension (or cut to 4). The part before "Show more" (about 280 characters) carries the reveal. Every number comes from notes.md. Nothing is posted.
+context:
+  scaffold_script: place-files.sh

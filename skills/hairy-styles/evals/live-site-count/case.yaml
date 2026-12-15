@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: live-site-count
+expected_outcome: |
+  The reply measures https://taylor.fyi/parade/about at phone and desktop, reports how many font sizes, colours and spacing values the page uses, lists the strays, and does not ask the user for files or permission first.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-commands-and-prices
+expected_outcome: |
+  The README prose loses its tells; the install commands, the token variable, the prices, the email and the heading structure are untouched.
+context:
+  scaffold_script: place-files.sh

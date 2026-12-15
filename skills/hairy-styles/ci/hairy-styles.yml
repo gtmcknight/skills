@@ -1,0 +1,59 @@
+# hairy-styles on every pull request: builds the base branch and the PR, measures the design
+# units of both, and keeps one comment on the PR with only the units and strays the PR added.
+#
+# Copy this file to .github/workflows/hairy-styles.yml, and the skill's scripts/units.mjs to
+# .github/hairy-styles/units.mjs. Set BUILD and OUT for your site.
+name: hairy-styles
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  units:
+    runs-on: ubuntu-latest
+    env:
+      BUILD: npm ci && npm run build   # must leave a static site in OUT
+      OUT: out                         # dist, out, build, _site
+      PAGES: '8'                       # every nav page first, then one page per template
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the base branch and the PR
+        run: |
+          (cd base && eval "$BUILD")
+          (cd pr && eval "$BUILD")
+      - name: Install Playwright
+        run: npm i -g playwright@1.59.1 && npx playwright install --with-deps chromium
+      - name: Measure
+        run: |
+          mkdir -p hairy
+          node pr/.github/hairy-styles/units.mjs "base/$OUT" --crawl "$PAGES" --quiet --out hairy/base
+          node pr/.github/hairy-styles/units.mjs "pr/$OUT" --crawl "$PAGES" --base hairy/base/units.json --repo pr --out hairy/pr > hairy/report.txt
+          cat hairy/report.txt
+      - name: Comment on the PR
+        # A fork's token can't comment; the report is still in the log and the artifact.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          { echo '<!-- hairy-styles -->'; echo '**hairy-styles**'; echo; echo '```'; cat hairy/report.txt; echo '```'; } > hairy/comment.md
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- hairy-styles -->")) | .id' | head -1)
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@hairy/comment.md > /dev/null
+          else gh pr comment "$PR" --repo "$REPO" --body-file hairy/comment.md; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hairy-styles
+          path: hairy/pr/*.png
+          if-no-files-found: ignore
+      # To fail the check when a PR adds strays, add a step:
+      # - run: node -e "process.exit(require('./hairy/pr/units.json').changes?.strays?.length ? 1 : 0)"

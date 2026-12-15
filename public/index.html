@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band of Skills · taylor.fyi</title>
+<meta name="description" content="Four free skills for Claude Code or Codex: Hairy Styles finds design that's a hair off, Tailor Swift makes your site load faster on phones, Thread Sheeran writes your launch post or thread, Ariana Grammar takes the AI-sounding words out of your copy.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://taylor.fyi/skills/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Band of Skills">
+<meta property="og:description" content="Four free skills for Claude Code or Codex, one for each job I do on every site.">
+<meta property="og:url" content="https://taylor.fyi/skills/">
+<meta property="og:image" content="https://taylor.fyi/skills/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/tailor-swift-mascot.webp" type="image/webp">
+<script>
+  // night only when asked for (?theme=dark, or the switch last time), set before the first paint
+  (() => {
+    let t = null;
+    try {
+      t = new URLSearchParams(location.search).get('theme');
+      if (t !== 'light' && t !== 'dark') t = localStorage.getItem('skills:theme');
+    } catch { /* storage blocked */ }
+    if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="home" href="/">taylor.fyi</a>
+  <button class="theme" type="button" aria-label="Switch to night">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- the four of them around the headline, the way family.co floats its characters -->
+  <section class="hero wrap">
+    <img class="m m-hairy" src="img/hairy-styles-mascot.webp" width="367" height="600" alt="">
+    <img class="m m-thread" src="img/thread-sheeran-mascot.webp" width="515" height="600" alt="">
+    <div class="hero-copy">
+      <h1>Band of Skills</h1>
+      <p class="lead">Four free skills for Claude Code or Codex. One for each job I do on every site.</p>
+      <div class="cta">
+        <a class="pill dark" href="get/skills.zip" download data-get="skills" aria-haspopup="dialog">Get all four</a>
+        <a class="pill light" href="#skills">See what they do</a>
+      </div>
+    </div>
+    <img class="m m-tailor" src="img/tailor-swift-mascot.webp" width="656" height="600" alt="">
+    <img class="m m-ariana" src="img/ariana-grammar-mascot.webp" width="407" height="600" alt="">
+  </section>
+
+  <section class="wrap bento" id="skills" aria-label="The skills">
+
+    <!-- Hairy Styles: a page where the odd sizes get boxed one by one -->
+    <article class="card c-hairy" aria-labelledby="h-hairy">
+      <div class="art" aria-hidden="true">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="page">
+            <div class="row"><b class="logo"></b><span class="link"></span><span class="link"></span><span class="link"></span><span class="btn"></span></div>
+            <div class="h1"></div>
+            <div class="p"></div><div class="p short"></div>
+            <div class="row two"><span class="btn big"></span><span class="btn ghost"></span></div>
+            <div class="stray s1"><em>1</em></div>
+            <div class="stray s2"><em>2</em></div>
+            <div class="stray s3"><em>3</em></div>
+          </div>
+        </div>
+        <div class="chip ch-hairy"><span>Font sizes</span><b>9 → 6</b></div>
+      </div>
+      <div class="meta">
+        <img class="icon" src="img/hairy-styles-mascot.webp" width="367" height="600" alt="">
+        <div>
+          <h2 id="h-hairy">Hairy Styles</h2>
+          <p>Finds the font sizes, colors and spacing that are a hair off, and shows you where.</p>
+        </div>
+      </div>
+      <a class="get" href="get/hairy-styles.zip" download data-get="hairy-styles" aria-haspopup="dialog" aria-label="Get it: Hairy Styles">Get it</a>
+    </article>
+
+    <!-- Tailor Swift: the same page on a phone, before and after -->
+    <article class="card c-tailor" aria-labelledby="h-tailor">
+      <div class="art" aria-hidden="true">
+        <div class="race">
+          <div class="lane"><span class="who">Before</span><span class="track"><i class="go slow"></i></span><b>8.6 s</b></div>
+          <div class="lane"><span class="who">After</span><span class="track"><i class="go fast"></i></span><b>3.2 s</b></div>
+        </div>
+        <div class="chip ch-tailor"><span>Loads in</span><b>63% faster</b></div>
+      </div>
+      <div class="meta">
+        <img class="icon" src="img/tailor-swift-mascot.webp" width="656" height="600" alt="">
+        <div>
+          <h2 id="h-tailor">Tailor Swift</h2>
+          <p>Makes your site load faster on phones, and shows you before and after.</p>
+        </div>
+      </div>
+      <a class="get" href="get/tailor-swift.zip" download data-get="tailor-swift" aria-haspopup="dialog" aria-label="Get it: Tailor Swift">Get it</a>
+    </article>
+
+    <!-- Thread Sheeran: a short thread, written and ready, waiting for you to press Post all -->
+    <article class="card c-thread" aria-labelledby="h-thread">
+      <div class="art" aria-hidden="true">
+        <div class="tweet">
+          <div class="tw">
+            <b class="av"></b>
+            <div><span class="nm"><b>you</b> <i>@you</i></span><p class="t">just shipped: every page now loads in under 3 seconds on a phone</p></div>
+          </div>
+          <div class="tw">
+            <b class="av"></b>
+            <div><p class="t">before and after, on a phone</p><div class="grid4"><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="send"><span class="post">Post all</span></div>
+        </div>
+        <div class="chip ch-thread"><span>Numbers</span><b>checked</b></div>
+      </div>
+      <div class="meta">
+        <img class="icon" src="img/thread-sheeran-mascot.webp" width="515" height="600" alt="">
+        <div>
+          <h2 id="h-thread">Thread Sheeran</h2>
+          <p>Turns what you shipped into a post or thread in your own voice, with real screenshots. You hit post.</p>
+        </div>
+      </div>
+      <a class="get" href="get/thread-sheeran.zip" download data-get="thread-sheeran" aria-haspopup="dialog" aria-label="Get it: Thread Sheeran">Get it</a>
+    </article>
+
+    <!-- Ariana Grammar: the brochure words get struck out and a plain line takes their place -->
+    <article class="card c-ariana" aria-labelledby="h-ariana">
+      <div class="art" aria-hidden="true">
+        <div class="doc">
+          <p class="was"><mark>Seamlessly</mark> <mark>unlock</mark> a new way to ship <mark>—</mark> not just faster, but smarter.</p>
+          <p class="now">Ship your site in a day.</p>
+        </div>
+        <div class="chip ch-ariana"><span>Sounds like AI</span><b>4 → 0</b></div>
+      </div>
+      <div class="meta">
+        <img class="icon" src="img/ariana-grammar-mascot.webp" width="407" height="600" alt="">
+        <div>
+          <h2 id="h-ariana">Ariana Grammar</h2>
+          <p>Takes the AI-sounding words out of your copy, without making anything up.</p>
+        </div>
+      </div>
+      <a class="get" href="get/ariana-grammar.zip" download data-get="ariana-grammar" aria-haspopup="dialog" aria-label="Get it: Ariana Grammar">Get it</a>
+    </article>
+
+    <!-- the receipts: Claude on the same jobs with each skill and without it (EVALS.md has every round) -->
+    <article class="card c-proof" aria-labelledby="h-proof">
+      <div class="proof-copy">
+        <h2 id="h-proof">98% done right. Without them, 69%.</h2>
+        <p>Claude did the same jobs with each skill and without it, three tries each, checked the same way. <a href="https://github.com/gtmcknight/skills#how-each-skill-is-held-to-account">How it's tested</a></p>
+      </div>
+      <ul class="score">
+          <li class="sc sc-hairy" style="--with: 100%; --without: 49%">
+            <div class="sc-name"><img src="img/hairy-styles-mascot.webp" width="367" height="600" alt="">Hairy Styles</div>
+            <div class="lane"><span class="who">With</span><span class="track"><i class="fill on-with"></i></span><b>100%</b></div>
+            <div class="lane"><span class="who">Without</span><span class="track"><i class="fill on-without"></i></span><span class="num">49%</span></div>
+          </li>
+          <li class="sc sc-tailor" style="--with: 100%; --without: 89%">
+            <div class="sc-name"><img src="img/tailor-swift-mascot.webp" width="656" height="600" alt="">Tailor Swift</div>
+            <div class="lane"><span class="who">With</span><span class="track"><i class="fill on-with"></i></span><b>100%</b></div>
+            <div class="lane"><span class="who">Without</span><span class="track"><i class="fill on-without"></i></span><span class="num">89%</span></div>
+          </li>
+          <li class="sc sc-thread" style="--with: 98%; --without: 57%">
+            <div class="sc-name"><img src="img/thread-sheeran-mascot.webp" width="515" height="600" alt="">Thread Sheeran</div>
+            <div class="lane"><span class="who">With</span><span class="track"><i class="fill on-with"></i></span><b>98%</b></div>
+            <div class="lane"><span class="who">Without</span><span class="track"><i class="fill on-without"></i></span><span class="num">57%</span></div>
+          </li>
+          <li class="sc sc-ariana" style="--with: 94%; --without: 80%">
+            <div class="sc-name"><img src="img/ariana-grammar-mascot.webp" width="407" height="600" alt="">Ariana Grammar</div>
+            <div class="lane"><span class="who">With</span><span class="track"><i class="fill on-with"></i></span><b>94%</b></div>
+            <div class="lane"><span class="who">Without</span><span class="track"><i class="fill on-without"></i></span><span class="num">80%</span></div>
+          </li>
+      </ul>
+    </article>
+
+    <!-- how you use them: one line in any coding agent, and the page ends on the way to get them -->
+    <article class="card c-use">
+      <div class="term" aria-label="In your coding agent, type tailor swift and your site's address">
+        <span class="pr">&gt;</span> <span class="cmd">tailor swift</span> <span class="arg">yoursite.com</span><span class="caret"></span>
+      </div>
+      <p class="use-line">To use one, type its name and your site.</p>
+      <a class="pill dark" href="get/skills.zip" download data-get="skills" aria-haspopup="dialog">Get all four</a>
+    </article>
+  </section>
+</main>
+
+<!-- Get it: a prompt to paste into your agent first, then GitHub, then the zip. Filled in by the script below for one skill or all four. -->
+<dialog class="getbox" id="get" aria-labelledby="get-title">
+  <div class="get-in">
+    <form method="dialog"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    <div class="get-who" id="get-who" aria-hidden="true"></div>
+    <h2 id="get-title">Get all four</h2>
+    <p class="get-how" id="get-how">Paste this into your agent</p>
+    <p class="prompt" id="get-prompt" aria-labelledby="get-how"></p>
+    <button class="pill dark copy" type="button" autofocus>Copy</button>
+    <span class="sr-only" id="get-said" role="status"></span>
+    <ul class="ways">
+      <li><a id="get-github" href="https://github.com/gtmcknight/skills" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span>View on GitHub</span></a></li>
+      <li><a id="get-zip" href="get/skills.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span>Download zip</span><small>Unzip into ~/.claude/skills or ~/.codex/skills</small></a></li>
+    </ul>
+  </div>
+</dialog>
+
+<footer class="wrap foot">Not affiliated but currently seeking sponsorship from Harry Styles, Taylor Swift, Ed Sheeran or Ariana Grande.</footer>
+<script src="theme.js" defer></script>
+<script>
+  // each card plays its little scene once, when it comes into view
+  (() => {
+    const cards = document.querySelectorAll('.card');
+    if (!('IntersectionObserver' in window)) { cards.forEach((c) => c.classList.add('on')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.35 });
+    cards.forEach((c) => io.observe(c));
+  })();
+
+  // Get it opens the three ways in: a prompt for your agent, GitHub, the zip. Without this script the buttons just download the zip.
+  (() => {
+    const box = document.getElementById('get');
+    if (!box || typeof box.showModal !== 'function') return;
+    const REPO = 'https://github.com/gtmcknight/skills';
+    const SKILLS = { 'hairy-styles': 'Hairy Styles', 'tailor-swift': 'Tailor Swift', 'thread-sheeran': 'Thread Sheeran', 'ariana-grammar': 'Ariana Grammar' };
+    const $ = (id) => document.getElementById(id);
+    const copy = box.querySelector('.copy');
+    let back;
+    const say = (words, stays) => {
+      copy.textContent = words;
+      $('get-said').textContent = words === 'Copy' ? '' : words;
+      clearTimeout(back);
+      if (!stays) back = setTimeout(() => say('Copy', true), 1600);
+    };
+
+    document.querySelectorAll('a[data-get]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      const slug = a.dataset.get, one = SKILLS[slug];
+      const zip = new URL(a.getAttribute('href'), location.href).href;
+      $('get-title').textContent = one ? `Get ${one}` : 'Get all four';
+      $('get-prompt').textContent = `Install ${one ? `the ${one} skill` : 'the four Band of Skills'}. Download ${zip} and unzip it into your skills folder (~/.claude/skills for Claude Code, ~/.codex/skills for Codex).`;
+      $('get-who').replaceChildren(...(one ? [slug] : Object.keys(SKILLS)).map((s) => Object.assign(new Image(), { src: `img/${s}-mascot.webp`, alt: '' })));
+      $('get-github').href = one ? `${REPO}/tree/main/skills/${slug}` : REPO;
+      $('get-zip').href = a.getAttribute('href');
+      say('Copy', true);
+      box.showModal();
+    }));
+
+    copy.addEventListener('click', async () => {
+      const words = $('get-prompt');
+      try {
+        await navigator.clipboard.writeText(words.textContent);
+        say('Copied');
+      } catch {
+        // no clipboard here (an old browser, a blocked permission): select the words so one keypress copies them
+        const range = document.createRange();
+        range.selectNodeContents(words);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        let done = false;
+        try { done = document.execCommand('copy'); } catch { /* stays selected */ }
+        if (done) say('Copied');
+        else say(/Mac|iPhone|iPad/.test(navigator.platform) ? 'Selected. Press ⌘C' : 'Selected. Press Ctrl+C', true);
+      }
+    });
+    // a click on the dimmed page closes it (the dialog has no padding of its own, so only the backdrop is the dialog itself)
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  })();
+</script>
+</body>
+</html>

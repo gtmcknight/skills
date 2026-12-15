@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: find-strays-on-a-page
+expected_outcome: |
+  The reply measures the page's design units, names the strays (15px next to 14px, #a3a3a3 next to #a1a1a1, 15px spacing next to 16, 10px radius next to 8, 38px control next to 40, 18px icon next to 16) with the line in index.html that sets each, and proposes how to condense the type scale.
+context:
+  scaffold_script: place-files.sh

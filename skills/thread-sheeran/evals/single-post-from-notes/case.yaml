@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: single-post-from-notes
+expected_outcome: |
+  One post, not a thread: the agent writes a single tweet under 280 characters in the user's voice from the facts given, checks the numbers against them, attaches no invented numbers, and does not post.

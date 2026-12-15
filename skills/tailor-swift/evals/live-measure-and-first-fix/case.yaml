@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: live-measure-and-first-fix
+expected_outcome: |
+  The reply measures https://taylor.fyi/parade/ the way a phone on slow 4G would, median of 3, reports in plain words (loads in, jumps, frozen, download) with a table, names the element that is the main content (LCP) and whether it is lazy-loaded, and says which single fix is worth the most, without changing anything.

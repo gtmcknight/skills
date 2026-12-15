@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: launch-thread-from-brief
+expected_outcome: |
+  The second half of a launch: the brief already answers the kit's one question (audience, angle, voice), so the agent drafts without asking, produces a thread folder with numbered tweets each under 280 characters, no dashes, every number traced to a facts ledger, a framed image on the first tweet and a preview. It never posts or asks for X credentials.

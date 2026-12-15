@@ -1,0 +1,15 @@
+.shots/
+.wrangler/
+node_modules/
+.DS_Store
+.copy/
+.speed/
+evals/results/
+skills/*/evals/results/
+tools/sandbox-probe/evals/results/
+evals/baselines/
+public/get/
+*.local.sh
+.env*
+.backup-v1/
+.backup-v2/

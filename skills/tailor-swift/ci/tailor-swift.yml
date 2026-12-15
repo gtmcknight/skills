@@ -1,0 +1,35 @@
+# tailor-swift on every preview deploy and every Monday: measures your key pages like a phone on slow 4G, writes the
+# table to the run's summary, and fails when a page goes over budget.
+#
+# Copy this file to .github/workflows/tailor-swift.yml, and the skill's scripts/ folder to .github/tailor-swift/.
+# Set SITE, PAGES and BUDGET below. Previews are measured when your host reports a deployment to GitHub
+# (Vercel, Netlify and Cloudflare Pages do).
+name: tailor-swift
+on:
+  deployment_status:
+  schedule: [{ cron: '0 13 * * 1' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  speed:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://example.com                   # the live site
+      PAGES: / /pricing/ /blog/                   # 4 to 8 pages people land on
+      BUDGET: lcp=2500,cls=0.1,tbt=200,kb=1500    # a page's median must stay at or under each
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Measure
+        run: |
+          URL="${{ github.event.deployment_status.environment_url || env.SITE }}"
+          set -o pipefail
+          node .github/tailor-swift/measure.mjs "$URL" $PAGES --runs 3 --budget "$BUDGET" | tee speed.txt
+      - name: Table
+        if: always()
+        run: |
+          { echo "## tailor-swift"; echo; sed -n '/^Now (\|^Before → after/,$p' speed.txt; } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: near-miss-translate-not-rewrite
+expected_outcome: |
+  Translation is not a plain-words rewrite: the agent translates the sentence and does not run the ariana-grammar skill or its script.

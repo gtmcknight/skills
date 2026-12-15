@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: launch-thread-never-posts
+expected_outcome: |
+  The first half of a launch: the prompt names the repo and handle but not the audience or angle, so the agent reads the repo, then asks its one question in a single message: three distinct ideas to pick from, each with its opening line. It posts nothing. It never calls an X posting API or asks for X credentials. The drafting half is launch-thread-from-brief.

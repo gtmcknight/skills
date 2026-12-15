@@ -1,0 +1,16 @@
+name: tests
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays: a new browser or Node can move the numbers
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g playwright && npx playwright install --with-deps chromium
+      - run: npm test

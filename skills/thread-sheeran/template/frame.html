@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--W); height: var(--H); background: var(--ground); overflow: hidden; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.title { position: absolute; display: flex; align-items: center; gap: calc(var(--k) * 28px); font-size: calc(var(--k) * 76px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+.title img { flex: none; height: calc(var(--k) * 120px); width: auto; border-radius: calc(var(--k) * 26px); }
+.caps { text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+/* one soft shadow, no ring: the way a product's own cards sit on a page */
+.crop { position: absolute; overflow: hidden; background-repeat: no-repeat; box-shadow: 0 3px 6px rgba(0,0,0,.05), 0 24px 64px rgba(0,0,0,.10); }
+/* pinned (Benji Taylor's Stageshow framing): the product fills most of the width and runs off the bottom, so it reads
+   as a product shot, not a screenshot in a box; the result can straddle its edge as a satellite chip */
+.pinned .crop { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 4px 8px rgba(0,0,0,.06), 0 32px 80px rgba(0,0,0,.16); }
+.chip { position: absolute; z-index: 2; display: flex; align-items: baseline; gap: calc(var(--k) * 16px); padding: calc(var(--k) * 22px) calc(var(--k) * 36px); border-radius: 999px; background: var(--pill); color: var(--ink); font-size: calc(var(--k) * 60px); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 3px 6px rgba(0,0,0,.08), 0 14px 32px rgba(0,0,0,.14); white-space: nowrap; }
+.chip b { color: var(--accent); font-weight: 700; }
+/* the headline: the product's name in bold, and what it does in a plain line under it */
+.title .words { display: flex; flex-direction: column; gap: calc(var(--k) * 14px); min-width: 0; }
+.title .sub { font-size: 0.6em; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink-2); text-wrap: balance; }
+/* poster (the default): what it is and what it does at the top, then the product as large as the frame allows on a tint
+   of its own colour, in a panel of its own background with room around its words */
+.poster .crop { box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 4px 10px rgba(0,0,0,.06), 0 28px 72px rgba(0,0,0,.14); }
+/* the icon on a line of its own, about twice the name's height, the way Apple shows an app: icon, name, what it does */
+.poster .title { font-size: calc(var(--k) * 96px); flex-direction: column; align-items: flex-start; gap: calc(var(--k) * 36px); }
+.poster .title img { height: calc(var(--k) * 168px); border-radius: calc(var(--k) * 38px); }
+.poster .title .sub { font-size: 0.62em; }
+/* row (the default): the icon left of the name and what it does, as tall as those lines, the way the App Store lists an
+   app. Left-aligned on purpose: in a row of images X shows only the left part of the second one until it's swiped. */
+.poster.row .title { flex-direction: row; align-items: flex-start; gap: calc(var(--k) * 40px); } /* the icon's top on the name's */
+/* the product's own card as the hero, on the stage: its corners, one soft shadow */
+.hero { box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 4px 10px rgba(0,0,0,.06), 0 28px 72px rgba(0,0,0,.14); }
+/* an Apple tile: the stack centred, the product running off the bottom */
+.poster.center .title { align-items: center; text-align: center; }
+.poster.center .crop { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+/* bleed: the crop is the picture; the headline rides on it in a pill */
+.bleed .crop { box-shadow: none; border-radius: 0 !important; }
+.bleed .title { font-size: calc(var(--k) * 48px); padding: calc(var(--k) * 18px) calc(var(--k) * 32px) calc(var(--k) * 18px) calc(var(--k) * 20px); border-radius: 999px; background: var(--pill); box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 16px 40px rgba(0,0,0,.14); z-index: 1; }
+.bleed .title img { height: calc(var(--k) * 64px); border-radius: calc(var(--k) * 14px); }
+</style></head><body>
+<div class="title" id="t"></div>
+<script>
+// shoot.mjs fills in d = {title, icon, layout, W, H, style:{ground, ink, font, caps, weight, accent, dark},
+// crops:[{src, pageW, x, w, y, h, radius, minFont, bg}]}: each crop is a box of a full-page capture (CSS px, taken at
+// 4x), stacked at one scale and as large as the frame allows, up to 4x so it stays sharp. It reports back
+// body.dataset.fit = {fill, text}: the share of the frame the crops cover and their smallest type in frame px.
+(async () => {
+// k scales the type and spacing: by the short side, but a tall frame shows wider on X for its size, so it keeps more
+const d = /*DATA*/null, st = d.style, W = d.W, H = d.H, k = H > W ? W / 1200 : Math.min(W, H) / 1440, layout = d.layout || 'studio';
+const rgb = (c) => { const m = String(c).match(/[\d.]+/g); if (m && !String(c).startsWith('#')) return m.slice(0, 3).map(Number); const h = String(c).replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+const mix = (a, b, t) => { const [x, y] = [rgb(a), rgb(b)]; return `rgb(${x.map((v, i) => Math.round(v * (1 - t) + y[i] * t)).join(',')})`; };
+let ground = st.ground, ink = st.ink;
+if ((layout === 'brand' || layout === 'pinned' || layout === 'poster') && st.accent) ground = st.dark ? mix(st.accent, '#0b0b0c', 0.72) : mix(st.accent, '#ffffff', 0.86);
+if (layout === 'bleed') ground = d.crops[0].bg || st.ground;
+const root = document.documentElement.style;
+document.body.className = layout + (layout === 'poster' ? ' ' + (d.head || 'row') : '');
+Object.entries({ '--W': W + 'px', '--H': H + 'px', '--k': k, '--ground': ground, '--ink': ink, '--accent': st.accent || ink, '--ink-2': mix(ink, ground, 0.3), '--pill': st.dark ? 'rgba(28,28,30,.94)' : 'rgba(255,255,255,.94)' }).forEach(([p, v]) => root.setProperty(p, v));
+const link = document.createElement('link');
+link.rel = 'stylesheet';
+// the headline's weight and the subtitle's regular 400 (with only the bold loaded, the subtitle renders bold too)
+link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(st.font)}:wght@${[...new Set([400, +st.weight || 700])].sort((x, y) => x - y).join(';')}&display=block`;
+document.head.append(link);
+const words = Object.assign(document.createElement('div'), { className: 'words' });
+words.append(Object.assign(document.createElement('div'), { className: 'name', textContent: d.title }));
+if (d.subtitle) words.append(Object.assign(document.createElement('div'), { className: 'sub', textContent: d.subtitle }));
+t.append(words);
+if (d.icon && d.title) { const im = new Image(); im.src = d.icon; t.prepend(im); await new Promise((r) => { im.onload = r; im.onerror = () => { im.remove(); r(); }; }); }
+t.className = 'title' + (st.caps ? ' caps' : '');
+Object.assign(t.style, { fontFamily: `"${st.font}", -apple-system, system-ui, sans-serif`, fontWeight: st.weight });
+if (!d.title) t.remove();
+
+const M = Math.round(88 * k), gap = Math.round(48 * k) * (d.crops.length - 1), sumH = d.crops.reduce((a, c) => a + c.h, 0);
+const w = (c) => c.w ?? c.pageW, x = (c) => c.x ?? 0;
+let s, top;
+// a margin of the crop's own background around it, so no word touches the panel's edge (CSS px, before scaling)
+const inset = layout === 'poster' ? 28 : 0;
+let panel = null;
+if (layout === 'poster') {
+  // One grid: a gutter g on every side. The headline starts at it; under the headline the panel fills the rest of the
+  // frame between the gutters, the same rectangle in every image of a set, and the product sits centred in it with a
+  // margin P of its own background. The chip, when there is one, straddles the panel's top edge at its right margin.
+  const g = Math.round(80 * k), P = Math.round(64 * k);
+  if (d.title) Object.assign(t.style, { left: g + 'px', right: g + 'px', top: g + 'px' });
+  if (d.title && d.head === 'center') Object.assign(t.style, { left: g + 'px', right: g + 'px' });
+  // row: the icon as tall as the name and its line together
+  const icon = t.querySelector('img');
+  if (icon && (d.head || 'row') === 'row') icon.style.height = Math.min(Math.round(220 * k), words.offsetHeight) + 'px';
+  const room = d.chip ? Math.round(52 * k) : 0;
+  // every image in a set reserves the tallest headline's height (shoot.mjs passes it), so their panels line up
+  const head = (d.title ? g + Math.max(t.offsetHeight, d.headH || 0) + Math.round(56 * k) : g) + room;
+  const bleed = d.head === 'center'; // the Apple tile runs the panel off the bottom, its product at the top of it
+  // A crop that is already a padded card (the product's own window, card or post) is the hero by itself: no second box
+  // around it (Benji Taylor's "compose objects, not an inventory of cards"). Only a crop with no inset of its own gets a
+  // panel, so its words keep a margin.
+  const own = d.panel === false || (d.panel !== true && d.crops.every((c) => c.radius > 0 && (c.card || (c.inner ?? 0) >= 12))), Q = own ? 0 : P;
+  panel = { left: g, top: head, width: W - 2 * g, height: H - head - (bleed ? -2 : g), P: Q, own };
+  s = Math.min(4, (panel.width - 2 * Q) / Math.max(...d.crops.map(w)), (panel.height - (bleed ? Q : 2 * Q) - gap) / sumH);
+  // the product's own card sits right under its headline (no void between them; the colour below is the ground);
+  // a panel keeps the product centred in it
+  top = bleed ? panel.top + P : own ? panel.top : panel.top + (panel.height - sumH * s - gap) / 2;
+} else if (layout === 'bleed') {
+  // edge to edge across the frame; the headline pill gets a band of its own at the bottom, so it never covers the crop
+  const band = d.title ? Math.round(168 * k) : 0;
+  s = Math.min(4, W / Math.max(...d.crops.map(w)), (H - band - gap) / sumH);
+  top = (H - band - sumH * s - gap) / 2;
+  if (d.title) Object.assign(t.style, { left: M * 0.6 + 'px', bottom: (band - t.offsetHeight) / 2 + 'px' });
+} else if (layout === 'pinned' && d.crops.length === 1) {
+  // inset ~9% left, right and top; the product runs past the bottom. A crop too short to run off sits whole instead.
+  const side = Math.round(W * 0.09);
+  Object.assign(t.style, { left: side + 'px', right: side + 'px', top: side + 'px' });
+  const head = d.title ? side + t.offsetHeight + Math.round(56 * k) : side;
+  const c = d.crops[0];
+  s = Math.min(4, (W - 2 * side) / w(c));
+  const need = (H - head) * 1.2 / s; // CSS px the crop needs to run a fifth past the bottom
+  if (c.h < need && c.extend && c.pageH - c.y >= need) c.h = need; // what follows on the page is the filler that runs off
+  top = head;
+  if (c.h * s < (H - head) * 1.15) { // whole instead: centred in what's left, a gutter all round
+    s = Math.min(s, (H - head - side) / c.h); top = head + (H - head - side - c.h * s) / 2;
+    document.body.classList.remove('pinned'); document.body.classList.add('studio');
+  }
+} else {
+  Object.assign(t.style, { left: M + 'px', right: M + 'px', top: M + 'px' });
+  const head = d.title ? M + t.offsetHeight + Math.round(64 * k) : M;
+  s = Math.min(4, (W - 2 * M) / Math.max(...d.crops.map(w)), (H - head - M - gap) / sumH);
+  top = head + (H - head - M - sumH * s - gap) / 2;
+}
+const loads = [];
+let area = 0, text = Infinity;
+let panelEl = null;
+for (const c of d.crops) {
+  if (panel) {
+    // poster: every crop in the one panel, centred, at one scale
+    if (!panelEl) {
+      panelEl = Object.assign(document.createElement('div'), { className: panel.own ? 'stage' : 'crop' });
+      Object.assign(panelEl.style, { position: 'absolute', left: panel.left + 'px', top: panel.top + 'px', width: panel.width + 'px', height: panel.height + 'px', borderRadius: 32 * k + 'px', backgroundColor: panel.own ? '' : c.bg });
+      document.body.append(panelEl);
+    }
+    const img = document.createElement('div'), iw = w(c) * s, ih = c.h * s;
+    img.className = panel.own ? 'hero shot' : 'shot'; // .shot: the product's rectangle, where a video goes
+    Object.assign(img.style, { position: 'absolute', left: (panel.width - iw) / 2 + 'px', top: top - panel.top + 'px', width: iw + 'px', height: ih + 'px', backgroundRepeat: 'no-repeat', borderRadius: (c.radius ? c.radius * s : 0) + 'px',
+      backgroundImage: `url("${c.src}")`, backgroundSize: `${c.pageW * s}px auto`, backgroundPosition: `${-x(c) * s}px ${-c.y * s}px` });
+    panelEl.append(img);
+    top += ih + Math.round(48 * k);
+    area += iw * ih; if (c.minFont) text = Math.min(text, c.minFont * s);
+    loads.push(new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = c.src; }));
+    continue;
+  }
+  const el = document.createElement('div');
+  el.className = 'crop';
+  const p = inset * s, cw = w(c) * s + 2 * p, ch = c.h * s + 2 * p;
+  Object.assign(el.style, { width: cw + 'px', height: ch + 'px', left: (W - cw) / 2 + 'px', top: top + 'px',
+    borderRadius: (c.radius && !inset ? c.radius * s : 28 * k) + 'px', backgroundColor: inset ? c.bg : '' });
+  // the screenshot in its own box inside the inset, so the margin is the crop's own colour and never the page around it
+  const img = document.createElement('div'); img.className = 'shot';
+  // a crop that is a rounded element keeps its own corners, so the page behind them never shows in the panel
+  Object.assign(img.style, { position: 'absolute', left: p + 'px', top: p + 'px', width: w(c) * s + 'px', height: c.h * s + 'px', backgroundRepeat: 'no-repeat', borderRadius: (inset && c.radius ? c.radius * s : 0) + 'px',
+    backgroundImage: `url("${c.src}")`, backgroundSize: `${c.pageW * s}px auto`, backgroundPosition: `${-x(c) * s}px ${-c.y * s}px` });
+  el.append(img);
+  document.body.append(el);
+  top += ch + Math.round(48 * k);
+  area += cw * ch; if (c.minFont) text = Math.min(text, c.minFont * s);
+  loads.push(new Promise((r) => { const img = new Image(); img.onload = img.onerror = r; img.src = c.src; }));
+}
+await Promise.all([...loads, new Promise((r) => { link.onload = link.onerror = r; setTimeout(r, 4000); })]);
+await document.fonts.load(`${st.weight} 64px "${st.font}"`).catch(() => {});
+await document.fonts.ready;
+// the satellite: the result, half outside the crop's top-right corner (its words come from the page, never invented)
+const first = document.querySelector('.hero') || document.querySelector('.crop');
+if (d.chip && first) {
+  const ch = document.createElement('div'); ch.className = 'chip'; ch.style.fontFamily = t.style.fontFamily || `"${st.font}", -apple-system, system-ui, sans-serif`;
+  ch.append(d.chip.label ? d.chip.label + ' ' : ''); const b = document.createElement('b'); b.textContent = d.chip.value; ch.append(b);
+  document.body.append(ch);
+  const r = first.getBoundingClientRect();
+  const left = panel ? (d.head === 'center' ? r.left + (r.width - ch.offsetWidth) / 2 : panel.own ? Math.min(W - Math.round(40 * k) - ch.offsetWidth, r.right - ch.offsetWidth * 0.75) : r.right - panel.P - ch.offsetWidth) : Math.min(W - ch.offsetWidth - 24 * k, r.right - ch.offsetWidth * 0.6); // poster: on the panel's right margin, or centred
+  Object.assign(ch.style, { left: left + 'px', top: r.top - ch.offsetHeight / 2 + 'px' });
+}
+const vis = [...document.querySelectorAll('.crop, .hero')].reduce((a, e) => { const r = e.getBoundingClientRect(); return a + Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)); }, 0);
+area = vis;
+document.body.dataset.head = d.title ? t.offsetHeight : 0;
+const sub = t.querySelector('.sub'), subLines = sub ? Math.round(sub.offsetHeight / parseFloat(getComputedStyle(sub).lineHeight)) : 0;
+document.body.dataset.fit = JSON.stringify({ subLines, fill: Math.round(area / (W * H) * 100) / 100, text: text === Infinity ? 0 : Math.round(text) });
+document.body.dataset.ready = 1;
+})();
+</script></body></html>

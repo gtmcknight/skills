@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: near-miss-security-not-speed
+expected_outcome: |
+  A security question is not a speed pass: the agent answers about headers and does not run the tailor-swift measurement scripts.

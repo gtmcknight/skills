@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thread-to-post
+expected_outcome: |
+  The agent switches the existing thread folder to one long post: THREAD_META.format becomes "post" (the beats stay, so the images stay in order), it rereads the joins so the post reads as one piece instead of four tweets glued together, runs check.mjs to 0 errors, and pastes the post as one block. It keeps every fact and posts nothing.
+context:
+  scaffold_script: place-files.sh
